@@ -6,7 +6,7 @@ requires = [
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "starterpp"
+name = "nixpy"
 version = "1.0.0"
 description = "An example nix powered pybind11 starter skeleton"
 # readme = "README.md"
@@ -30,4 +30,4 @@ exclude = [
 cmake.build-type = "Release"
 
 [tool.scikit-build.cmake.define]
-STARTERPP_ENABLE_TEST = false
+NIXPY_ENABLE_TEST = false

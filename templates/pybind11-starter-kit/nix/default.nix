@@ -7,20 +7,29 @@
   , pybind11
   , spdlog
   , numpy
+  , stdenv
 }:
 
 buildPythonPackage rec {
-  pname = "starterpp";
+  pname = "nixpy";
   version = "1.0.0";
   pyproject = true;
 
   disabled = pythonOlder "3.8";
 
   src = ../.;
+  dontStrip = true;
 
   build-system = [ scikit-build-core ninja cmake pybind11 ];
   dontUseCmakeConfigure = true;
-  
+
+  # macOS needs to leave Python symbols undefined for dynamic lookup at runtime
+  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-undefined dynamic_lookup";
+
+  # Ensure the compiler doesn't hide everything by default
+  # This can be set in CMake or here as a fallback
+  CXXFLAGS = "-fvisibility=default";
+
   dependencies = [
     numpy
   ];
@@ -29,13 +38,12 @@ buildPythonPackage rec {
     spdlog
   ];
 
-  pythonImportCheck = [ "starterpp" ];
+  pythonImportCheck = [ "nixpy" ];
 
   meta = with lib; {
     description = ''
       An example nix powered pybind11 starter skeleton
     '';
-    homepage = "https://github.com/nixvital/flake-templates/tree/main/templates/pybind11-starter-kit";
     license = licenses.mit;
     maintainers = with maintainers; [ breakds ];
   };

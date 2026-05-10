@@ -8,7 +8,7 @@ in {
     (final: prev: {
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
         (python-final: python-prev: {
-          starterpp = python-final.callPackage ./default.nix {};
+          nixpy = python-final.callPackage ./default.nix {};
         })
       ];
     })
@@ -23,7 +23,7 @@ in {
       overlays = [ self.overlays.default ];
     };
 
-    packages.default = pkgs.python3Packages.starterpp;
-    checks.run-unit-tests = pkgs.python3Packages.starterpp;
+    packages.default = pkgs.python3Packages.nixpy;
+    checks.run-unit-tests = pkgs.python3Packages.nixpy;
   };
 }

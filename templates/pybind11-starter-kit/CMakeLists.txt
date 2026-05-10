@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.17)
 
 project(
-    starterpp
-    VERSION 1.0.0
+    ${SKBUILD_PROJECT_NAME}
+    VERSION ${SKBUILD_PROJECT_VERSION}
     LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -14,7 +14,7 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 # Generate compile_commands.json to make tree-sitter happy.
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE INTERNAL "")
 if(CMAKE_EXPORT_COMPILE_COMMANDS)
-  set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES 
+  set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES
       ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
 endif()
 
@@ -35,13 +35,13 @@ include(CMakePackageConfigHelpers)      # Helper to create relocatable packages
 # | Options                                |
 # +----------------------------------------+
 
-option(STARTERPP_ENABLE_TEST "Should ${PROJECT_NAME} build the unit tests" ON)
+option(NIXPY_ENABLE_TEST "Should ${PROJECT_NAME} build the unit tests" ON)
 
 # +----------------------------------------+
 # | Dependencies                           |
 # +----------------------------------------+
 
-if(STARTERPP_ENABLE_TEST)
+if(NIXPY_ENABLE_TEST)
     include(GoogleTest)
     find_package(GTest REQUIRED)
     enable_testing()
@@ -55,10 +55,9 @@ find_package(spdlog REQUIRED)
 # Targets                                                   #
 #############################################################
 
-include_directories(${PROJECT_SOURCE_DIR}/src)
-pybind11_add_module(starterpp src/starterpp.cc)
+pybind11_add_module(${SKBUILD_PROJECT_NAME} src/nixpy.cpp)
 
 install(
-  TARGETS starterpp
+  TARGETS ${SKBUILD_PROJECT_NAME}
   LIBRARY DESTINATION "${CMAKE_INSTALL_PREFIX}"
 )
